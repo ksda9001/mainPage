@@ -1,0 +1,4 @@
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=change-this-before-deploy
+SESSION_SECRET=replace-with-at-least-32-random-characters
+
