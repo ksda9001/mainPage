@@ -22,7 +22,9 @@ npm run db:migrate:local
 npm run dev
 ```
 
-然后打开 Vite 输出的本地地址。后台入口是 `/#admin`。
+然后打开 Wrangler 输出的本地地址，默认是 `http://localhost:8787`。后台入口是 `/#admin`。
+
+如果只想快速调 UI，可以运行 `npm run dev:ui`，但该模式不提供 Worker API。
 
 `.dev.vars` 示例：
 
@@ -77,6 +79,7 @@ npm run deploy
 npm test          # 运行 Vitest
 npm run typecheck # TypeScript 检查
 npm run build     # Vite 构建 + Wrangler dry-run
+npm run dev       # 本地 Worker + 静态资源 + API
 npm run deploy    # 部署到 Cloudflare Workers
 ```
 

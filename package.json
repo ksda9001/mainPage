@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build && wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "dev": "npm run build:client && wrangler dev --local --host 0.0.0.0 --port 8787",
+    "dev:ui": "vite --host 0.0.0.0",
+    "build:client": "vite build",
+    "build": "tsc --noEmit && npm run build:client && wrangler deploy --dry-run --outdir .wrangler/dry-run",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
