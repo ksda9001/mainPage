@@ -4,6 +4,22 @@ English · [简体中文](README.md)
 
 A Fluent Design 2 portal for organizing, discovering and opening websites. It combines a public directory, single-administrator editor, Cloudflare Worker API, D1 database migrations and static asset packaging.
 
+## Understand the portal and editor in 60 seconds
+
+After preparing local dependencies, an isolated D1 database and .dev.vars below, open http://127.0.0.1:8787/. For a local-only exercise explicitly bind the Worker to loopback; the repository dev script otherwise binds to 0.0.0.0:
+
+```sh
+npm run build:client
+npx wrangler dev --local --host 127.0.0.1 --port 8787
+```
+
+1. Sign in at /#admin with your local test account.
+2. Create a fictitious entry: title Demo Docs, URL https://example.com, description “Local practice example,” category Tools, tag demo, order 10. Select Draft first and save.
+3. Return to the public home page and confirm the draft is hidden. Change only that test entry to Published, refresh and search Demo. It should appear as a card.
+4. Check category filtering. Do not replace real records with this fixture. If sign-in fails, review local settings; if the API reports missing tables, confirm the **local** D1 migration. Vite-only mode has no Worker API.
+
+This walkthrough needs no production database or remote migration.
+
 ## Features
 
 - Searchable public directory, category filters, featured sites, tags and external links.
