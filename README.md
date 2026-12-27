@@ -1,5 +1,7 @@
 # MainPage
 
+[English](README.en.md) · 简体中文
+
 Fluent Design 2 风格的网站门户，用来展示、分类和跳转到其他网站。项目包含单管理员登录、在线编辑后台、Cloudflare Worker API、Cloudflare D1 数据库迁移和静态资源部署配置。
 
 ## 功能
@@ -98,3 +100,13 @@ wrangler.jsonc           Cloudflare Worker、Static Assets、D1 配置
 - Cloudflare Workers Static Assets: https://developers.cloudflare.com/workers/static-assets/
 - Cloudflare D1 migrations: https://developers.cloudflare.com/d1/reference/migrations/
 - Fluent UI React: https://react.fluentui.dev/
+
+## 维护与数据保护
+
+- 生产数据保存在 D1 中。更新部署前先确认已有的 D1 绑定及迁移记录，备份现有数据；首次创建数据库的流程不应用于已有实例。
+- `.dev.vars` 仅供本地使用，不要提交实际管理员密码或会话密钥；生产秘密应由 Cloudflare Secret 管理。不要公开后台或草稿数据。
+- `npm run build` 包含类型检查、前端构建与 Wrangler dry-run，不会发布。上线前确认测试通过。
+
+## 许可
+
+未发现独立 LICENSE；使用和再分发前请确认授权。
