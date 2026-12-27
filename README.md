@@ -1,6 +1,24 @@
 # MainPage
 
+[English](README.en.md) · 简体中文
+
 Fluent Design 2 风格的网站门户，用来展示、分类和跳转到其他网站。项目包含单管理员登录、在线编辑后台、Cloudflare Worker API、Cloudflare D1 数据库迁移和静态资源部署配置。
+
+## 60 秒理解门户和后台
+
+按下文准备本地依赖、独立 D1 数据库与 .dev.vars 后，访问 http://127.0.0.1:8787/。如果只做本地测试，可显式将 Worker 监听地址限制为回环地址；仓库的 dev 脚本默认监听 0.0.0.0：
+
+```sh
+npm run build:client
+npx wrangler dev --local --host 127.0.0.1 --port 8787
+```
+
+1. 通过 /#admin 使用本地测试账户登录。
+2. 添加虚构目录条目：网站名称 Demo Docs、URL https://example.com、介绍“本地练习示例”、分类 Tools、标签 demo、排序 10。先选择「草稿」并保存。
+3. 返回公开首页，确认草稿不会显示。再进入后台将该测试条目状态切换为「已发布」，刷新首页并搜索 Demo，应能看到对应卡片。
+4. 用分类筛选核对；正式数据不应用此示例覆盖。若后台登录失败，核对本地配置；若 API 报表不存在，先检查 **本地** D1 迁移；Vite 单独模式没有 Worker API。
+
+整个流程不需要生产数据库或远程迁移。
 
 ## 功能
 
@@ -98,3 +116,13 @@ wrangler.jsonc           Cloudflare Worker、Static Assets、D1 配置
 - Cloudflare Workers Static Assets: https://developers.cloudflare.com/workers/static-assets/
 - Cloudflare D1 migrations: https://developers.cloudflare.com/d1/reference/migrations/
 - Fluent UI React: https://react.fluentui.dev/
+
+## 维护与数据保护
+
+- 生产数据保存在 D1 中。更新部署前先确认已有的 D1 绑定及迁移记录，备份现有数据；首次创建数据库的流程不应用于已有实例。
+- `.dev.vars` 仅供本地使用，不要提交实际管理员密码或会话密钥；生产秘密应由 Cloudflare Secret 管理。不要公开后台或草稿数据。
+- `npm run build` 包含类型检查、前端构建与 Wrangler dry-run，不会发布。上线前确认测试通过。
+
+## 许可
+
+未发现独立 LICENSE；使用和再分发前请确认授权。
